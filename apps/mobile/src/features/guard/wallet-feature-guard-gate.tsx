@@ -1,7 +1,7 @@
-import { getBase64Encoder } from '@solana/kit';
 import type { SignInPayload } from '@wallet-ui/react-native-kit';
 import { useMobileWallet } from '@wallet-ui/react-native-kit';
 import { Button } from 'heroui-native/button';
+import { fromByteArray } from 'react-native-quick-base64';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
@@ -68,8 +68,8 @@ export function WalletFeatureGuardGate({ onVerified }: { onVerified: (result: Gu
         requestId: challenge.requestId,
         installationId,
         payload: payload as unknown as Record<string, unknown>,
-        signedMessage: getBase64Encoder().encode(result.signedMessage),
-        signature: getBase64Encoder().encode(result.signature),
+        signedMessage: fromByteArray(result.signedMessage),
+        signature: fromByteArray(result.signature),
       });
 
       if (verification.ok) {
@@ -86,7 +86,7 @@ export function WalletFeatureGuardGate({ onVerified }: { onVerified: (result: Gu
 
   return (
     <View className="gap-4">
-      <Button isLoading={busy} onPress={() => void runGuardActivation()} size="lg">
+      <Button isDisabled={busy} onPress={() => void runGuardActivation()} size="lg">
         Sambungkan &amp; aktifkan penjagaan
       </Button>
       {error ? (
