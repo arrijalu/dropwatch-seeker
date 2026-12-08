@@ -1,0 +1,5 @@
+node_modules/
+.expo/
+*.tsbuildinfo
+services/guard/guard.log
+__pycache__/
