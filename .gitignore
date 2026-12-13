@@ -3,3 +3,16 @@ node_modules/
 *.tsbuildinfo
 services/guard/guard.log
 __pycache__/
+
+# secrets — never publish
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*firebase-service-account*.json
+*service-account*.json
+
+# agent/template tooling, not part of the product
+.agents/
+.claude/
