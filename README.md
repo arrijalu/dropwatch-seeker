@@ -19,6 +19,18 @@ Android package: **`id.dropwatch.app`**, scaffolded from the official
 Solana Mobile template **`expo-kit-wallet`** (`npx solana-mobile@latest create`,
 CLI 0.6.0; Expo SDK 58, React Native 0.88).
 
+## Download — APK + demo video
+
+- **Release:** https://github.com/arrijalu/dropwatch-seeker/releases/tag/v0.1.0-14dec
+- **APK (dual-ABI arm64-v8a + x86_64):** https://github.com/arrijalu/dropwatch-seeker/releases/download/v0.1.0-14dec/dropwatch-14dec-final-dual.apk
+  SHA-256 `7580fcdf07bf5d1af3dd36bc20a876c09c2ec0888bfe825b9b0f1c51371bd4f8`, package `id.dropwatch.app`
+- **Demo video draft (85s, from verified screenshots):** https://github.com/arrijalu/dropwatch-seeker/releases/download/v0.1.0-14dec/dropwatch-demo-draft-14dec.mp4
+
+Demonstrated with a simulated arrival and live CoinGecko pool data
+("Simulated arrival · live pool data", verdict `no_threshold_hit`).
+A natural arrival has not been observed; physical Seeker hardware has
+not been tested.
+
 ## Status — read this first
 
 Honest state as of 14 Dec 2026. This repo is **not** a finished product yet;
