@@ -1,5 +1,5 @@
 {
-  "name": "penjaga-kiriman",
+  "name": "dropwatch-seeker",
   "scripts": {
     "android": "expo run:android",
     "android:build": "expo prebuild -p android",
@@ -15,7 +15,7 @@
     "start": "expo start",
     "web": "expo start --web"
   },
-  "displayName": "Penjaga Kiriman example",
+  "displayName": "DropWatch",
   "description": "A Solana mobile app template with Expo, React Native, Solana Kit, Mobile Wallet Adapter actions, and Uniwind.",
   "usecase": "Mobile",
   "keywords": [
@@ -46,6 +46,7 @@
     "expo-dev-client": "~58.0.16",
     "expo-font": "~58.0.10",
     "expo-linking": "~58.0.14",
+    "expo-notifications": "~58.1.11",
     "expo-router": "~58.0.27",
     "expo-splash-screen": "~58.0.11",
     "expo-status-bar": "~58.0.4",

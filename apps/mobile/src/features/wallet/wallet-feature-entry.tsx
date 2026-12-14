@@ -11,7 +11,7 @@ export function WalletFeatureEntry() {
 
   return (
     <ShellUiPage>
-      {account ? (
+      {account && guardResult?.ok && guardResult?.watcherRegistered ? (
         <WalletFeatureConnected account={account} wallet={wallet} guardResult={guardResult} />
       ) : (
         <WalletFeatureGuardGate onVerified={setGuardResult} />

@@ -1,8 +1,8 @@
 {
-  "name": "@penjaga-kiriman/guard",
+  "name": "@dropwatch-seeker/guard",
   "version": "0.0.0",
   "private": true,
-  "description": "Penjaga Kiriman guard backend: SIWS challenge/verify + FCM v1 sender (Day-1 gate).",
+  "description": "DropWatch guard backend: SIWS challenge/verify + FCM v1 sender (Day-1 gate).",
   "type": "module",
   "engines": {
     "node": ">=22"

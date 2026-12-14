@@ -1,3 +1,4 @@
+import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 /**
@@ -5,12 +6,19 @@ import { Platform } from 'react-native';
  * the FCM registration token via getDevicePushTokenAsync() — never the Expo
  * push token, never the Expo push service).
  *
- * Day-1 state: prepared but OFF. ENABLE_PUSH stays false until the Firebase
- * project exists (named blocker: owner Google account) and the app is rebuilt
- * with google-services.json. The arrivals channel plugin
- * (plugins/with-arrivals-channel.js) is registered at the same time.
+ * Active when the build sets EXPO_PUBLIC_ENABLE_PUSH=true and the app was
+ * built with google-services.json (Firebase project drop-watch-ecc31).
  */
 export const ENABLE_PUSH = process.env.EXPO_PUBLIC_ENABLE_PUSH === 'true';
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
+  }),
+});
 
 export type FcmTokenResult = {
   token: string | null;
@@ -26,14 +34,15 @@ export async function captureFcmDeviceToken(): Promise<FcmTokenResult> {
   }
 
   try {
-    // expo-notifications is installed with the Firebase step (9 Des); the
-    // indirection keeps this module compilable before then (no static
-    // resolution of a not-yet-installed package).
-    const moduleName = 'expo-notifications';
-    const Notifications = await import(moduleName);
+    const permission = await Notifications.requestPermissionsAsync();
+    if (!permission.granted) {
+      return { token: null, error: 'notification permission not granted' };
+    }
     const token = await Notifications.getDevicePushTokenAsync();
 
-    if (token.type !== 'fcm') {
+    // SDK 58 types the Android device token as type 'android'; its data is
+    // the FCM registration token string (older SDKs reported 'fcm').
+    if ((token.type !== 'android' && token.type !== 'fcm') || typeof token.data !== 'string' || token.data.length < 20) {
       return { token: null, error: `expected an FCM token, got ${token.type}` };
     }
     return { token: token.data, error: null };

@@ -16,3 +16,6 @@ __pycache__/
 # agent/template tooling, not part of the product
 .agents/
 .claude/
+services/guard/watchers.json
+apps/mobile/google-services.json
+services/guard/verdicts.json

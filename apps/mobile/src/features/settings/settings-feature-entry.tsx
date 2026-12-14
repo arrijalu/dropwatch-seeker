@@ -11,7 +11,7 @@ import packageJson from '../../../package.json'
 
 export function SettingsFeatureEntry() {
   const { tintColor } = useTheme()
-  const appName = Constants.expoConfig?.name ?? 'Penjaga Kiriman'
+  const appName = Constants.expoConfig?.name ?? 'DropWatch'
   const appVersion = packageJson.version
 
   return (

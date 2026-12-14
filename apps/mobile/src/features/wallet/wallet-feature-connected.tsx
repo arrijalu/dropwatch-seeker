@@ -25,10 +25,15 @@ export function WalletFeatureConnected({
       {guardResult?.ok ? (
         <View className="rounded-md border border-emerald-300 bg-emerald-50 p-3 dark:border-emerald-800 dark:bg-emerald-950">
           <Text className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
-            Dijaga — SIWS terverifikasi (Ed25519)
+            Dijaga — SIWS terverifikasi · watcher terdaftar
           </Text>
           <Text className="text-xs text-emerald-700 dark:text-emerald-400">
             sign = tanda tangan pesan (SIWS), bukan transaksi
+          </Text>
+          <Text className="text-xs text-emerald-700 dark:text-emerald-400">
+            {guardResult.pushTokenRegistered
+              ? 'Push FCM aktif — token terdaftar di backend'
+              : 'Push belum aktif' + (guardResult.pushError ? ': ' + guardResult.pushError : '')}
           </Text>
         </View>
       ) : null}

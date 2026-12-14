@@ -1,6 +1,6 @@
 /**
  * SIWS (Sign In With Solana) challenge issuing + verification for the
- * Penjaga Kiriman Day-1 gate.
+ * DropWatch guard.
  *
  * sign = tanda tangan pesan (SIWS), bukan transaksi
  *
@@ -17,9 +17,9 @@
 import { randomBytes } from 'node:crypto';
 import { ed25519 } from '@noble/curves/ed25519.js';
 
-export const SIWS_DOMAIN = 'penjaga-kiriman.app';
-export const SIWS_URI = 'https://penjaga-kiriman.app/siws';
-export const SIWS_STATEMENT = 'Aktivasi penjagaan Penjaga Kiriman. Tidak mengirim transaksi.';
+export const SIWS_DOMAIN = process.env.SIWS_DOMAIN ?? 'penjaga.40-160-99-102.sslip.io';
+export const SIWS_URI = process.env.SIWS_URI ?? 'https://penjaga.40-160-99-102.sslip.io/siws';
+export const SIWS_STATEMENT = 'Aktivasi penjagaan DropWatch. Tidak mengirim transaksi.';
 export const SIWS_CHAIN_ID = 'solana:mainnet';
 export const SIWS_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
 export const SIWS_NONCE_BYTES = 16;
@@ -31,7 +31,7 @@ export type SiwsChallenge = {
   uri: string;
   statement: string;
   chainId: string;
-  nonce: string; // base64url of 16 random bytes
+  nonce: string; // hex of 16 random bytes (alphanumeric: MWA SignInWithSolana rejects -/_ in nonce)
   issuedAt: string; // ISO 8601
   expirationTime: string; // ISO 8601, issuedAt + 5 min
 };
@@ -53,10 +53,12 @@ export function issueChallenge(installationId: string): SiwsChallenge {
     uri: SIWS_URI,
     statement: SIWS_STATEMENT,
     chainId: SIWS_CHAIN_ID,
-    nonce: base64url(randomBytes(SIWS_NONCE_BYTES)),
+    nonce: randomBytes(SIWS_NONCE_BYTES).toString('hex'),
     issuedAt: new Date(issuedAtMs).toISOString(),
     expirationTime: new Date(issuedAtMs + SIWS_EXPIRY_MS).toISOString(),
   };
+  for (const [id, stored] of challenges) { if (Date.now() > stored.expiresAtMs) challenges.delete(id); }
+  if (challenges.size >= 1000) throw new Error('too many active challenges');
   challenges.set(requestId, {
     ...challenge,
     expiresAtMs: issuedAtMs + SIWS_EXPIRY_MS,

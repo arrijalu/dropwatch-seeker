@@ -1,10 +1,12 @@
-# Penjaga Kiriman — a guard for unsolicited Solana tokens
+# DropWatch — a guard for unsolicited Solana tokens
+
+*An unfamiliar token lands in your Solana wallet. Get a ping with the CoinGecko mint and pool check.*
 
 **Connect your wallet once. When a new mint lands in it, your phone pushes an
 evidence-backed first verdict — before you tap any claim link, swap, or approve.**
 
 Most token checkers are pull tools: you notice a strange token, copy its mint,
-paste it into a scanner, and hope you picked the right address. Penjaga Kiriman
+paste it into a scanner, and hope you picked the right address. DropWatch
 inverts that. A server-side watcher notices the arrival, judges the mint against
 CoinGecko evidence, and pushes the verdict to your lock screen. You never paste
 anything, and nothing is signed when a token arrives.
@@ -13,23 +15,23 @@ anything, and nothing is signed when a token arrives.
 > ("sign" = signing a message via Sign In With Solana, not a transaction.)
 
 Built for the CoinGecko Long Tail hackathon, **Seeker (native Android)** track.
-Android package: **`id.penjagakiriman.app`**, scaffolded from the official
+Android package: **`id.dropwatch.app`**, scaffolded from the official
 Solana Mobile template **`expo-kit-wallet`** (`npx solana-mobile@latest create`,
 CLI 0.6.0; Expo SDK 58, React Native 0.88).
 
 ## Status — read this first
 
-Honest state as of 13 Dec 2026. This repo is **not** a finished product yet;
+Honest state as of 14 Dec 2026. This repo is **not** a finished product yet;
 the table below is the contract for what a judge can and cannot repeat today.
 
 | Piece | State |
 | --- | --- |
-| Release APK builds locally, opens without Metro/Expo Go | ✅ built 8–9 Dec (`app-release.apk`, signed with team keystore kept outside the repo) |
-| SIWS connect + sign via Mobile Wallet Adapter, backend Ed25519 verification | ✅ code in repo (challenge, 5-min expiry, single-use nonce, installation binding) + self-test script; ⏳ device verification log (emulator Fake Wallet + physical MWA wallet) still pending |
-| Watcher (RPC snapshot diff → arrival detection) | ⏳ designed, not yet in repo |
-| Verdict engine (5-stage CoinGecko evidence) | ⏳ scaffold only (`packages/verdict/README.md`); 10-mint regression fixture table frozen in the plan, implementation pending |
-| FCM push (direct HTTP v1, no Expo Push) | ⚠️ sender code ready (`services/guard/src/fcm-sender.ts`), blocked on a Firebase project that only the project owner can create; no push has been delivered yet |
-| Screens (Home / Arrivals / Detail / Settings), replay feed | ⏳ pending; current app shows the SIWS guard gate on top of the template shell |
+| Release APK builds locally, opens without Metro/Expo Go | ✅ dual-ABI (arm64-v8a + x86_64) release APK built 14 Dec, package `id.dropwatch.app`, cleartext off, signed with team keystore kept outside the repo; clean-installed on Android 15 emulator |
+| SIWS connect + sign via Mobile Wallet Adapter, backend Ed25519 verification | ✅ proven from the release APK on emulator (Fake Wallet): challenge → sign → backend VERIFIED → watcher REGISTERED → app shows Dijaga. Backend at https://penjaga.40-160-99-102.sslip.io (healthz public). Physical Seeker wallet not yet tested |
+| Watcher registration + 60 s poll loop | ✅ registration persisted server-side, poll loop running. ✅ CoinGecko bridge demonstrated 14 Dec: simulated arrival (`fixture_diff`, labelled “Simulated arrival · live pool data”) → live CoinGecko pool data → verdict `no_threshold_hit` → signed verdict POST (202) → FCM shade notification; bad signature 401, duplicate deduped. ⚠️ A natural arrival has not been observed yet |
+| Verdict engine (5-stage CoinGecko evidence) | ✅ pool-v1 bridge verdict live (reserve/FDV/volume/txns/age flags; ≥2 flags = caution, no eligible pool = insufficient_data, otherwise no_threshold_hit — never “safe”); full 5-stage identity engine in `packages/verdict` is still design |
+| FCM push (direct HTTP v1, no Expo Push) | ✅ proven on emulator with the final APK: device token registered to backend, backend test push via FCM HTTP v1 displayed in the shade while the app process was killed, tap opened the labelled replay detail. This proves push transport + tap routing, not automatic arrival alerts |
+| Replay detail (local fixture, no wallet/network) | ✅ in app, labelled `Replay lokal · bukan data live atau notifikasi`, mint/pool scope mismatch shown with scope labels |
 
 Anything marked ⏳/⚠️ is described below as **design**, not as shipped behaviour.
 
@@ -41,7 +43,7 @@ metadata. The displayed value comes from a pool the sender may control. The
 dangerous moment is the first interaction, and it happens on the phone, minutes
 after the token lands — exactly when a paste-a-mint scanner is not open.
 
-Penjaga Kiriman watches for that moment instead:
+DropWatch watches for that moment instead:
 
 1. **Activate once** with SIWS (message signature, no transaction, no fee).
 2. The watcher polls Solana RPC for both token programs (SPL Token and
@@ -98,7 +100,7 @@ never in this repo. A keyless Demo mode is designed (RPC-only detection,
 
 - **Mobile Wallet Adapter (MWA)** for wallet connection on Seeker/Android.
 - **SIWS** for activation: one `authorize` call with `sign_in_payload`
-  (chain `solana:mainnet`, statement "Aktivasi penjagaan Penjaga Kiriman.
+  (chain `solana:mainnet`, statement "Aktivasi penjagaan DropWatch.
   Tidak mengirim transaksi.", 16-byte nonce, 5-minute expiry). The backend
   verifies the Ed25519 signature over the original message bytes, matches
   domain/URI/nonce/expiry, and consumes the nonce atomically, once.
@@ -110,7 +112,7 @@ never in this repo. A keyless Demo mode is designed (RPC-only detection,
 ```
 ┌─────────────────────────────┐        ┌──────────────────────────────────┐
 │ Android app (Expo/RN)       │  SIWS  │ Guard backend (Node/TypeScript)  │
-│ id.penjagakiriman.app       │◄──────►│ services/guard                   │
+│ id.dropwatch.app       │◄──────►│ services/guard                   │
 │ - MWA connect + SIWS sign   │  HTTPS │ - SIWS challenge + Ed25519 verify│
 │ - FCM device token          │        │ - Watcher: RPC snapshot diff     │
 │ - Home/Arrivals/Detail/     │        │ - Verdict engine (packages/      │

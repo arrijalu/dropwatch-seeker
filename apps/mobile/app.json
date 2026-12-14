@@ -10,11 +10,13 @@
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
-      "package": "id.penjagakiriman.app",
+      "package": "id.dropwatch.app",
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.POST_NOTIFICATIONS"
-      ]
+      ],
+      "usesCleartextTraffic": false,
+      "googleServicesFile": "./google-services.json"
     },
     "experiments": {
       "reactCompiler": true,
@@ -24,7 +26,7 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
-    "name": "Penjaga Kiriman",
+    "name": "DropWatch",
     "orientation": "portrait",
     "plugins": [
       "expo-router",
@@ -40,17 +42,19 @@
       ],
       "expo-status-bar",
       "expo-font",
-      "./plugins/with-release-signing"
+      "./plugins/with-release-signing",
+      "expo-notifications",
+      "./plugins/with-arrivals-channel"
     ],
     "scheme": "penjaga-kiriman",
-    "slug": "penjaga-kiriman",
+    "slug": "dropwatch-seeker",
     "userInterfaceStyle": "automatic",
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
     },
     "extra": {
-      "guardApiBaseUrl": "http://10.0.2.2:8787"
+      "guardApiBaseUrl": "https://penjaga.40-160-99-102.sslip.io"
     }
   }
 }
