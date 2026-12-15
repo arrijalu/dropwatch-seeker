@@ -21,10 +21,10 @@ CLI 0.6.0; Expo SDK 58, React Native 0.88).
 
 ## Download — APK + demo video
 
-- **Release:** https://github.com/arrijalu/dropwatch-seeker/releases/tag/v0.1.0-14dec
-- **APK (dual-ABI arm64-v8a + x86_64):** https://github.com/arrijalu/dropwatch-seeker/releases/download/v0.1.0-14dec/dropwatch-14dec-final-dual.apk
-  SHA-256 `7580fcdf07bf5d1af3dd36bc20a876c09c2ec0888bfe825b9b0f1c51371bd4f8`, package `id.dropwatch.app`
-- **Demo video draft (85s, from verified screenshots):** https://github.com/arrijalu/dropwatch-seeker/releases/download/v0.1.0-14dec/dropwatch-demo-draft-14dec.mp4
+- **Release:** https://github.com/arrijalu/dropwatch-seeker/releases/tag/v0.2.0-15dec
+- **APK (dual-ABI arm64-v8a + x86_64, cream manifest UI):** https://github.com/arrijalu/dropwatch-seeker/releases/download/v0.2.0-15dec/dropwatch-15dec-cream-dual.apk
+  SHA-256 `6ebeb4eb4a7e44f199246c2746cc29e6d023749a9b8b94a904deeeaa17e98266`, package `id.dropwatch.app`
+- **Demo video (80s, cream manifest UI):** https://github.com/arrijalu/dropwatch-seeker/releases/download/v0.2.0-15dec/dropwatch-demo-v4-cream.mp4
 
 Demonstrated with a simulated arrival and live CoinGecko pool data
 ("Simulated arrival · live pool data", verdict `no_threshold_hit`).
@@ -181,10 +181,13 @@ never enabled automatically.
 
 ## Screenshots / demo
 
-⏳ To be added from the release candidate before submission (2–4 shots):
-SIWS activation → "Dijaga" status; lock-screen push (content hidden) → verdict;
-arrival Detail with mint/evidence; USDC-SOL replay case. Demo video (≤ 3 min)
-link will land here.
+Cream arrival-manifest UI (emulator screenshots, 15 Dec):
+
+| Home | Watch log | Replay detail |
+| --- | --- | --- |
+| ![Home](docs/screenshots/01-home.png) | ![Watch log](docs/screenshots/02-scroll.png) | ![Replay detail](docs/screenshots/03-replay.png) |
+
+Demo video (80s): https://github.com/arrijalu/dropwatch-seeker/releases/download/v0.2.0-15dec/dropwatch-demo-v4-cream.mp4
 
 ## Limitations
 
